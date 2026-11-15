@@ -5,7 +5,7 @@ return {
     enabled = true,
     trigger_events = {
       immediate_save = {},
-      defer_save = { "TextChanged" },
+      defer_save = { "TextChanged", "TextChangedI", "TextChangedP", "InsertLeave" },
       cancel_deferred_save = { "InsertEnter" },
     },
     condition = function(buf)
