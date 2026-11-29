@@ -78,5 +78,6 @@ return {
 		})
 
 		require("snacks").setup(opts)
+		require("config.herdr_image").setup()
 	end,
 }
