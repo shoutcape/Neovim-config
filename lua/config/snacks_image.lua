@@ -1,6 +1,15 @@
 local M = {}
 
 function M.setup()
+  local util = Snacks.image.util
+  local fit = util.fit
+  util.fit = function(file, cells, opts)
+    -- Fit images by pixel dimensions; screenshot DPI metadata can be invalid.
+    local pixel_opts = vim.tbl_extend("force", {}, opts or {})
+    pixel_opts.info = nil
+    return fit(file, cells, pixel_opts)
+  end
+
   if not vim.env.HC_TERMINAL_ID then
     return
   end

@@ -48,6 +48,21 @@ return {
 						preview = { enabled = false, main = true },
 						focus = "list",
 					},
+					actions = {
+						open_in_obsidian = function(_, item)
+							if not item or item.dir or not item.file or not item.file:lower():match("%.md$") then
+								return
+							end
+							vim.fn.jobstart({ "open", "-a", "Obsidian", item.file })
+						end,
+					},
+					win = {
+						list = {
+							keys = {
+								["O"] = { "open_in_obsidian", desc = "Open Markdown in Obsidian" },
+							},
+						},
+					},
 				},
 			},
 		},
