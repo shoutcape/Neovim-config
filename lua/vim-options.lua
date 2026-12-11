@@ -48,10 +48,10 @@ vim.opt.mouse = "a"                                -- Enable mouse support
 
 -- Highlight yanked text
 local highlight_group = vim.api.nvim_create_augroup("HighlightYank", { clear = true })
-vim.api.nvim_create_autocmd("TextYankPost", {
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   group = highlight_group,
   callback = function()
-    vim.hl.on_yank({ higroup = "Visual", timeout = 200 })
+    vim.hl.hl_op({ higroup = "Visual", timeout = 200 })
   end,
 })
 
@@ -213,7 +213,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
     -- If it's LazyGit (or any command with 'lazygit' in the path)
     if name:lower():match("lazygit") then
       -- Let <Esc> behave normally in lazygit terminal
-      vim.keymap.set("t", "<Esc>", "<Esc>", { buffer = buf })
+      vim.keymap.set("t", "<Esc>", "<Esc>", { buf = buf })
     end
   end,
 })
@@ -237,15 +237,15 @@ end, { desc = "Format current buffer" })
 --function for adding missing imports in ts
 local function ts_add_missing_imports_and_format(opts)
   opts = opts or {}
-  local range_params = vim.lsp.util.make_range_params(0, "utf-8")
+  local bufnr = vim.api.nvim_get_current_buf()
+  local encoding_client = vim.lsp.get_clients({ bufnr = bufnr })[1]
+  local range_params = vim.lsp.util.make_range_params(0, encoding_client and encoding_client.offset_encoding or "utf-16")
 
   local params = {
     textDocument = range_params.textDocument,
     range = range_params.range,
     context = { only = { "source.addMissingImports.ts" }, diagnostics = {} }
   }
-
-  local bufnr = vim.api.nvim_get_current_buf()
 
   -- One combined reply for all attached servers, so servers that don't offer
   -- the action (e.g. eslint) can't trigger a false "nothing to add".

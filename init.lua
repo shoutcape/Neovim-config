@@ -8,7 +8,7 @@ vim.g.use_tsc = true
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 -- Check if lazy.nvim is installed, and clone it if not
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	---@type string
 	local lazyrepo = "https://github.com/folke/lazy.nvim.git"
 	---@type string
